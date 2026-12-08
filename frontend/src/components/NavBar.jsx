@@ -9,36 +9,40 @@ export default function NavBar() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  if (!token) {
+  if (!token || location.pathname === "/" || location.pathname.startsWith("/admin")) {
     return null;
   }
 
   const handleLogout = () => {
     logout();
     setMobileOpen(false);
-    navigate("/", { replace: true });
+    navigate("/login", { replace: true });
   };
 
   const isActive = (path) => location.pathname === path;
 
   const navLinks = (
     <div className="navbar-links">
-      <Link
-        to="/my-parcels"
-        className={`nav-link ${isActive("/my-parcels") ? "active" : ""}`}
-        onClick={() => setMobileOpen(false)}
-      >
-        <Boxes size={16} />
-        My Parcels
-      </Link>
-      <Link
-        to="/book"
-        className={`nav-link ${isActive("/book") ? "active" : ""}`}
-        onClick={() => setMobileOpen(false)}
-      >
-        <PlusCircle size={16} />
-        Book Parcel
-      </Link>
+      {role === "customer" && (
+        <>
+          <Link
+            to="/my-parcels"
+            className={`nav-link ${isActive("/my-parcels") ? "active" : ""}`}
+            onClick={() => setMobileOpen(false)}
+          >
+            <Boxes size={16} />
+            My Parcels
+          </Link>
+          <Link
+            to="/book"
+            className={`nav-link ${isActive("/book") ? "active" : ""}`}
+            onClick={() => setMobileOpen(false)}
+          >
+            <PlusCircle size={16} />
+            Book Parcel
+          </Link>
+        </>
+      )}
       {role === "agent" && (
         <Link
           to="/agent"
@@ -70,7 +74,11 @@ export default function NavBar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <Link to="/my-parcels" className="navbar-brand" onClick={() => setMobileOpen(false)}>
+        <Link
+          to={role === "agent" ? "/agent" : "/my-parcels"}
+          className="navbar-brand"
+          onClick={() => setMobileOpen(false)}
+        >
           <span className="navbar-brand-icon" aria-hidden="true">
             <Package size={18} />
           </span>

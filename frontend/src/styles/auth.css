@@ -255,6 +255,62 @@
   font-size: 15px;
 }
 
+.auth-footer-link {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.auth-footer-link a {
+  color: var(--color-secondary);
+  font-weight: 600;
+}
+
+.auth-footer-link a:hover {
+  text-decoration: underline;
+}
+
+.password-strength {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.password-strength-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.password-strength-bar {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border);
+  transition: background-color var(--transition-fast);
+}
+
+.password-strength-bar.active-weak {
+  background-color: var(--color-error);
+}
+
+.password-strength-bar.active-medium {
+  background-color: var(--color-accent);
+}
+
+.password-strength-bar.active-strong {
+  background-color: var(--color-success);
+}
+
+.password-strength-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
 @media (max-width: 900px) {
   .auth-page {
     grid-template-columns: 1fr;

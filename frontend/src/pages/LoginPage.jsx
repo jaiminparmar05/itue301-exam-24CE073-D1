@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import {
   Package,
   ShieldCheck,
@@ -8,6 +8,7 @@ import {
   Eye,
   EyeOff,
   AlertCircle,
+  CheckCircle2,
   Loader2,
   Truck,
 } from "lucide-react";
@@ -17,6 +18,8 @@ import { loginUser } from "../services/api";
 export default function LoginPage() {
   const { token, role, login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const registeredMessage = location.state?.registeredMessage || "";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -29,7 +32,8 @@ export default function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (token) {
-    return <Navigate to={role === "agent" ? "/agent" : "/my-parcels"} replace />;
+    const target = role === "admin" ? "/admin" : role === "agent" ? "/agent" : "/my-parcels";
+    return <Navigate to={target} replace />;
   }
 
   const validate = () => {
@@ -74,7 +78,9 @@ export default function LoginPage() {
       }
 
       login(userObj, authToken, userRole);
-      navigate(userRole === "agent" ? "/agent" : "/my-parcels", { replace: true });
+      const target =
+        userRole === "admin" ? "/admin" : userRole === "agent" ? "/agent" : "/my-parcels";
+      navigate(target, { replace: true });
     } catch (err) {
       const message =
         err.response?.data?.message ||
@@ -88,12 +94,12 @@ export default function LoginPage() {
   return (
     <main className="auth-page">
       <section className="auth-brand-panel" aria-label="SwiftParcel Overview">
-        <div className="auth-logo">
+        <Link to="/" className="auth-logo">
           <div className="auth-logo-icon" aria-hidden="true">
             <Package size={22} />
           </div>
           <span className="auth-logo-text">SwiftParcel</span>
-        </div>
+        </Link>
 
         <div className="auth-hero">
           <div className="auth-illustration-card">
@@ -135,6 +141,13 @@ export default function LoginPage() {
             <h2>Welcome Back</h2>
             <p>Sign in to manage your deliveries.</p>
           </div>
+
+          {registeredMessage && !apiError && (
+            <div className="alert alert-success" role="status" style={{ marginBottom: "18px" }}>
+              <CheckCircle2 size={18} style={{ flexShrink: 0, marginTop: "1px" }} />
+              <span>{registeredMessage}</span>
+            </div>
+          )}
 
           {apiError && (
             <div className="alert alert-error" role="alert" style={{ marginBottom: "18px" }}>
@@ -240,6 +253,10 @@ export default function LoginPage() {
               )}
             </button>
           </form>
+
+          <p className="auth-footer-link">
+            Don&apos;t have an account? <Link to="/signup">Create Account</Link>
+          </p>
         </div>
       </section>
     </main>

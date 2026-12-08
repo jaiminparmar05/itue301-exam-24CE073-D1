@@ -124,7 +124,7 @@ export default function BookParcelPage() {
     } catch (err) {
       if (err.response?.status === 401) {
         logout();
-        navigate("/", { replace: true });
+        navigate("/login", { replace: true });
         return;
       }
       const message =

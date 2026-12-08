@@ -5,11 +5,13 @@ export default function ProtectedRoute({ children, requiredRole }) {
   const { token, role } = useAuth();
 
   if (!token) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   if (requiredRole && role !== requiredRole) {
-    return <Navigate to="/my-parcels" replace />;
+    const fallback =
+      role === "admin" ? "/admin" : role === "agent" ? "/agent" : "/my-parcels";
+    return <Navigate to={fallback} replace />;
   }
 
   return children;

@@ -51,7 +51,7 @@ export default function MyParcelsPage() {
       } catch (err) {
         if (err.response?.status === 401) {
           logout();
-          navigate("/", { replace: true });
+          navigate("/login", { replace: true });
           return;
         }
         if (isMounted) {
@@ -105,7 +105,7 @@ export default function MyParcelsPage() {
     } catch (err) {
       if (err.response?.status === 401) {
         logout();
-        navigate("/", { replace: true });
+        navigate("/login", { replace: true });
         return;
       }
       const message =
@@ -139,11 +139,6 @@ export default function MyParcelsPage() {
             Welcome back, {customer?.name || customer?.email || "Customer"}
           </span>
         </div>
-
-        <Link to="/book" className="btn btn-primary">
-          <PlusCircle size={17} />
-          Book New Parcel
-        </Link>
       </div>
 
       <section className="stats-grid" aria-label="Shipment summary">
